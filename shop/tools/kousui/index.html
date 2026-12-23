@@ -304,9 +304,10 @@ li.pc .ph2{display:flex;align-items:baseline;gap:12px}
 var TAG={youtube:'310mens-yt-22',yt:'310mens-yt-22',threads:'310mens-th-22',th:'310mens-th-22',note:'310mens-22'}[src];
 if(TAG)document.querySelectorAll('a.amz').forEach(function(a){a.href=a.href.replace(/([?&]tag=)[^&]+/,'$1'+TAG).replace('ascsubtag=ig_','ascsubtag='+src.slice(0,8)+'_')});
 document.querySelectorAll('.ytl button[data-id]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');
-f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.id)+'?autoplay=1&rel=0';f.title=b.dataset.title||'YouTube';
+f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.id)+'?autoplay=1&rel=0'+(b.dataset.t?'&start='+b.dataset.t:'');f.title=b.dataset.title||'YouTube';
 f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 var d=document.createElement('div');d.className='frame';d.appendChild(f);b.replaceWith(d)})});
+var t=parseInt(new URLSearchParams(location.search).get('t'),10),y=document.querySelector('.ytl button[data-id]');if(t>0&&y){y.dataset.t=t;y.click()}
 var c=document.querySelector('[data-copy]');if(c)c.addEventListener('click',function(){var u=location.origin+location.pathname;
 (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='コピーしました'},function(){prompt('このページのURL',u)})})})();</script><script>(function(){var T={"edt": {"lo": 5, "hi": 10}, "edp": {"lo": 10, "hi": 15}, "parfum": {"lo": 15, "hi": 25}, "cologne": {"lo": 3, "hi": 5}},N={"os": {"ml": 0.14}, "jp": {"ml": 0.1}, "mini": {"ml": 0.07}},B=1.25,f=document.getElementById('kf'),r=document.getElementById('kr'),pw=0;
 function v(n){return f.elements[n].value}

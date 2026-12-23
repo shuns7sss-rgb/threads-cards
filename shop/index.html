@@ -300,9 +300,10 @@ li.pc .ph2{display:flex;align-items:baseline;gap:12px}
 var TAG={youtube:'310mens-yt-22',yt:'310mens-yt-22',threads:'310mens-th-22',th:'310mens-th-22',note:'310mens-22'}[src];
 if(TAG)document.querySelectorAll('a.amz').forEach(function(a){a.href=a.href.replace(/([?&]tag=)[^&]+/,'$1'+TAG).replace('ascsubtag=ig_','ascsubtag='+src.slice(0,8)+'_')});
 document.querySelectorAll('.ytl button[data-id]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');
-f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.id)+'?autoplay=1&rel=0';f.title=b.dataset.title||'YouTube';
+f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.id)+'?autoplay=1&rel=0'+(b.dataset.t?'&start='+b.dataset.t:'');f.title=b.dataset.title||'YouTube';
 f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 var d=document.createElement('div');d.className='frame';d.appendChild(f);b.replaceWith(d)})});
+var t=parseInt(new URLSearchParams(location.search).get('t'),10),y=document.querySelector('.ytl button[data-id]');if(t>0&&y){y.dataset.t=t;y.click()}
 var c=document.querySelector('[data-copy]');if(c)c.addEventListener('click',function(){var u=location.origin+location.pathname;
 (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='コピーしました'},function(){prompt('このページのURL',u)})})})();</script><script>(function(){var IDS=["m20261225a", "m20261222a", "m20261224a", "m20261221a", "m20261220a", "m20261219a", "m20261217a", "m20261214b", "m20261216a", "m20261203a", "c20261202a", "c20261120a", "m20261201b", "m20261130a", "m20261129a", "m20261128a", "m20261127a", "m20261126a", "m20261124a", "m20261125a", "m20261122a", "m20261123a", "rk20261119a", "rk20261118a", "rk20261117a", "rk20261116a", "c20261110a", "rc20261110a", "rc20261026a", "c20261112a", "m20261108b", "c20261023a", "c20261107a", "c20261018b", "c20261101a", "c20261031a", "c20261030a", "c20261029a", "c20261026a"];var id=decodeURIComponent(location.hash.slice(1));if(!id)return;
 if(IDS.indexOf('r'+id)>=0&&IDS.indexOf(id)<0)id='r'+id;if(IDS.indexOf(id)>=0)location.replace('/p/'+encodeURIComponent(id)+'/')})();</script><script defer src="/js/hl.js"></script></body></html>
