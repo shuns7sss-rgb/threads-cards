@@ -4,7 +4,7 @@ const $=i=>document.getElementById('rk-'+i),el=document.getElementById('rk-data'
 const DATA=JSON.parse(el.textContent),rail=$('rail'),dlg=$('dlg'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HG='<svg viewBox="0 0 118 62" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M52 14a8 8 0 1 1 10 8c-3 1-3 3-3 7v4"/><path d="M59 33 8 57h102z" stroke="#7a4a1e" stroke-width="6" stroke-linejoin="round"/></svg>';
-const HUNG=['wear','knit','inner'],hung=k=>HUNG.includes(k),look=k=>hung(k)?'':k==='shoes'?'shoes':'scent';
+const HUNG=['wear','tops','knit','inner'],hung=k=>HUNG.includes(k),look=k=>hung(k)?'':k==='shoes'?'shoes':'scent';
 // 品ごとの行き先(Amazon・楽天・公式)
 const shop=x=>x.l.map(([n,u])=>`<a href="${esc(u)}" rel="${n.startsWith('公式')?'noopener':'nofollow sponsored noopener'}" aria-label="${esc(x.n+'を'+n)}">${esc(n)}</a>`).join('');
 let kind,list=[],cur=0,els=[],swing=0,vel=0,last=0,raf=0;
@@ -20,7 +20,7 @@ function show(k){kind=k;list=DATA.items.filter(x=>x.k===k);
  rail.className='rk-rail'+(hung(k)?'':' rk-shelf rk-'+look(k));
  rail.innerHTML=list.map(x=>`<div class="rk-it"><div class="rk-in" style="--rk-hh:calc(var(--rk-h)*${x.h})">${HG}<img data-src="${x.img}" width="${x.w}" height="${x.ht}" alt="" draggable="false"></div></div>`).join('');
  els=[...rail.querySelectorAll('.rk-in')];cur=-1;bar();
- const s=k==='wear'?list.findIndex(x=>x.n.includes('レトロX')):2;
+ const s=Math.max(0,list.slice(0,6).findIndex((x,i)=>i>0&&x.az));
  rail.scrollLeft=Math.max(0,Math.min(s,list.length-1))*step();last=rail.scrollLeft;draw()}
 function draw(){const st=step(),p=rail.scrollLeft/st,wide=innerWidth>700,push=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rk-push'))*(kind==='shoes'?(wide?1.75:1.9):hung(kind)?1:.62),spread=kind==='shoes'?(wide?1.5:1.1):0;
  els.forEach((n,i)=>{const d=i-p,a=Math.min(Math.abs(d),1),s=Math.sign(d),ry=hung(kind)?-s*a*58:kind==='shoes'?-s*a*30:0;
@@ -73,7 +73,7 @@ function br(s){return s.replace(/(.)(?=ダウン|ジャケット|パーカ|フ�
 function foot(){const p=$('pair');if(!p.classList.contains('rk-sh'))return;const c=p.querySelector('.rk-col');p.querySelector('.rk-bar').style.top=c.offsetTop+c.querySelector('.rk-pic').offsetHeight-3+'px'}
 $('cx').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{if(history.state&&history.state.rk)history.back();else if(/^#cmp-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
-const arrive=()=>{const m=location.hash.match(/^#cmp-(\d{3}|c\d{2})$/),x=m&&DATA.items.find(y=>y.g===m[1]);if(x)compare(x,true);else{if(dlg.open)dlg.close();const k=location.hash.match(/^#kind-([a-z]+)$/);if(k&&k[1]!==kind&&DATA.items.some(y=>y.k===k[1])){show(k[1]);scrollTo(0,0)}}};
+const arrive=()=>{const m=location.hash.match(/^#cmp-(\d{3}|[cw]\d{2})$/),x=m&&DATA.items.find(y=>y.g===m[1]);if(x)compare(x,true);else{if(dlg.open)dlg.close();const k=location.hash.match(/^#kind-([a-z]+)$/);if(k&&k[1]!==kind&&DATA.items.some(y=>y.k===k[1])){show(k[1]);scrollTo(0,0)}}};
 addEventListener('popstate',arrive);
-head();show('wear');new ResizeObserver(()=>{head();bar();draw()}).observe(document.querySelector('.rk-stage'));new ResizeObserver(foot).observe($('pair'));arrive();
+head();show(document.querySelector('.rk-top').dataset.k0||'wear');new ResizeObserver(()=>{head();bar();draw()}).observe(document.querySelector('.rk-stage'));new ResizeObserver(foot).observe($('pair'));arrive();
 })();
